@@ -1,0 +1,29 @@
+@baseUrl = http://localhost:3000
+
+### Test HTML
+GET {{baseUrl}}/
+
+### Test CSS
+GET {{baseUrl}}/style.css
+
+### Test JavaScript
+GET {{baseUrl}}/app.js
+
+### Test missing file
+GET {{baseUrl}}/missing.html
+
+### Test unknown route
+GET {{baseUrl}}/unknown
+
+
+### Get users
+GET {{baseUrl}}/api/users
+
+### Get posts
+GET {{baseUrl}}/api/posts
+
+### Get todos
+GET {{baseUrl}}/api/todos
+
+### Get comments
+GET {{baseUrl}}/api/comments
