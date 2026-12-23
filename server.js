@@ -9,6 +9,7 @@ const PORT = 3000
 
 const server = http.createServer(async (req, res) => {
     logger.info(`${req.method} ${req.url}`)
+    logger.info(`${req.headers}`)
     if (req.url === "/" && req.method === "GET") {
         serveFile(res, "index.html", "text/html")
     }
