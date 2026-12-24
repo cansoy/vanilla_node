@@ -10,6 +10,7 @@ const PORT = 3000
 const server = http.createServer(async (req, res) => {
     logger.info(`${req.method} ${req.url}`)
     logger.info(`${req.headers}`)
+
     if (req.url === "/" && req.method === "GET") {
         serveFile(res, "index.html", "text/html")
     }
@@ -20,7 +21,19 @@ const server = http.createServer(async (req, res) => {
         serveFile(res, "app.js", "text/javascript")
     }
     else if (req.url.startsWith("/api/") && req.method === "GET") {
-        const route = req.url.split("/")[2]
+        try {
+            const route = req.url.split("/")[2]
+            const response = await getJsonData(route)
+            const content = JSON.stringify(response)
+            res.setHeader("content-type", "application/json")
+            res.end(content)
+        } catch (error) {
+            logger.error(error.message)
+            res.statusCode = 500
+            res.end("Internal Server Error")
+        }
+        //PROMISE TYPE USING ASYNC FUCNTION//PROMISE TYPE USING ASYNC FUCNTION
+        /*
         getJsonData(route)
             .then(data => {
                 res.setHeader("content-type", "application/json")
@@ -31,18 +44,16 @@ const server = http.createServer(async (req, res) => {
                 res.statusCode = 500
                 res.end("Internal Server Error")
             })
+        */
+        //PROMISE TYPE USING ASYNC FUCNTION//PROMISE TYPE USING ASYNC FUCNTION
     }
-    else if (
-        (req.url === "/users" || req.url === "/todos")
-        && req.method === "GET"
-    ) {
+    else if ((req.url === "/users" || req.url === "/todos") && req.method === "GET") {
         try {
             const route = req.url.slice(1)
             const data = await getJsonData(route)
 
             const items = data.slice(0, 5).map(item => {
                 const text = item.name || item.title
-
                 const safeText = text
                     .replaceAll("&", "&amp;")
                     .replaceAll("<", "&lt;")

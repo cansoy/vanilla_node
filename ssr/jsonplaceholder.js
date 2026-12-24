@@ -1,5 +1,14 @@
 const URL = "https://jsonplaceholder.typicode.com"
 
+/*
+    /users
+    /todos
+    /photos
+    /albums
+    /comments
+    /posts
+*/
+
 const getJsonData = async (route) => {
     const response = await fetch(`${URL}/${route}`)
     if (!response.ok)
