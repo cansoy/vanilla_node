@@ -8,8 +8,8 @@ const logger = require("./utils/logger")
 const PORT = 3000
 
 const server = http.createServer(async (req, res) => {
-    logger.info(`${req.method} ${req.url}`)
-    logger.info(`${req.headers}`)
+    //logger.info(`${req.method} ${req.url}`)
+    //logger.info(`${req.headers}`)
 
     if (req.url === "/" && req.method === "GET") {
         serveFile(res, "index.html", "text/html")
@@ -47,7 +47,7 @@ const server = http.createServer(async (req, res) => {
         */
         //PROMISE TYPE USING ASYNC FUCNTION//PROMISE TYPE USING ASYNC FUCNTION
     }
-    else if ((req.url === "/users" || req.url === "/todos") && req.method === "GET") {
+    else if ((req.url === "/users?" || req.url === "/todos?") && req.method === "GET") {
         try {
             const route = req.url.slice(1)
             const data = await getJsonData(route)

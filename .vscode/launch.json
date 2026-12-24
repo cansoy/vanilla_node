@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Node.js Debug",
+            "type": "node",
+            "request": "launch",
+            "program": "${workspaceFolder}/server.js",
+            "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/nodemon",
+            "console": "integratedTerminal",
+            // Enable detailed Nodemon diagnostic messages
+            "runtimeArgs": [
+                "--verbose"
+            ]
+        }
+    ]
+}
